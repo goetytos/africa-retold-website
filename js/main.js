@@ -118,6 +118,15 @@
   linkEl.href = link;
 
   bar.hidden = false;
+  const syncAnnouncementHeight = () => {
+    document.body.style.setProperty('--featured-announcement-height', bar.getBoundingClientRect().height + 'px');
+  };
+  syncAnnouncementHeight();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(syncAnnouncementHeight).observe(bar);
+  } else {
+    window.addEventListener('resize', syncAnnouncementHeight, { passive: true });
+  }
   requestAnimationFrame(() => {
     document.body.classList.add('has-announce');
     bar.classList.add('visible');
