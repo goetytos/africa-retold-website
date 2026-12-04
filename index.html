@@ -16,7 +16,7 @@
   <meta name="theme-color" content="#0d3b13">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=20261204-1">
+  <link rel="stylesheet" href="css/style.css?v=20261204-2">
   <link rel="preload" as="image" href="assets/images/hero.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin.woff2" crossorigin media="(min-width: 769px)">
@@ -59,6 +59,22 @@
     </div>
   </nav>
   <div class="nav-overlay"></div>
+
+  <!-- Featured event stays visible through 12 December, Nairobi time. -->
+  <section class="featured-event" id="featuredEvent" aria-label="Upcoming event: Tudishi na Streetkids" data-visible-until="2026-12-13T00:00:00+03:00" hidden>
+    <div class="container">
+      <a class="featured-event-art" href="pages/news.html#jamhuri-day-2026" aria-label="Join us for Tudishi na Streetkids this Jamhuri Day — view event details">
+        <picture>
+          <source media="(max-width:600px)" data-srcset="assets/images/jamhuri-day-2026-invitation.webp" width="1254" height="1254">
+          <img data-src="assets/images/jamhuri-day-2026-banner.webp" width="1983" height="793" alt="Tudishi na Streetkids, Jamhuri Day, 12 December 2026. Join us to share a meal and spread hope." loading="eager" decoding="async" fetchpriority="high">
+        </picture>
+      </a>
+      <div class="featured-event-details">
+        <p><strong>Join us this Jamhuri Day</strong><time datetime="2026-12-12">12 December 2026</time></p>
+        <a href="pages/news.html#jamhuri-day-2026" class="btn btn-primary btn-sm">View event details <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- Hero -->
   <section class="hero" id="main-content" tabindex="-1">
@@ -242,10 +258,10 @@
             <h3 id="jamhuri-event-title">Tudishi na Streetkids &mdash; Jamhuri Day</h3>
             <p>This Jamhuri Day, Ubuntu Retold Initiatives will share a meal with children living on the streets. Help us bring community, dignity and hope to the day.</p>
             <p class="event-meta"><time datetime="2026-12-12">12 December 2026</time> &middot; M-PESA: <strong>0797733722</strong></p>
-            <a href="pages/news.html#jamhuri-day-2026" class="btn btn-primary btn-sm">View event &amp; support</a>
+            <a href="pages/news.html#jamhuri-day-2026" class="btn btn-primary btn-sm">View event details</a>
           </div>
           <a class="event-poster-link" href="pages/news.html#jamhuri-day-2026" aria-label="View the Tudishi na Streetkids event and poster">
-            <img src="assets/images/jamhuri-day-2026.webp" width="1254" height="1254" alt="Tudishi na Streetkids Jamhuri Day event poster, 12 December 2026. Contributions via M-PESA: 0797733722." loading="lazy" decoding="async">
+            <img src="assets/images/jamhuri-day-2026-invitation.webp" width="1254" height="1254" alt="Tudishi na Streetkids — join us to share a meal and spread hope this Jamhuri Day, 12 December 2026." loading="lazy" decoding="async">
           </a>
         </article>
         <div class="event-card reveal" style="border:2px solid var(--primary);background:linear-gradient(135deg,#f2f8f2 0%,var(--white) 60%)">
@@ -346,6 +362,6 @@
   </footer>
 
   <button class="scroll-top" type="button" aria-label="Scroll to top">&#8679;</button>
-  <script src="js/main.js?v=20261204-1"></script>
+  <script src="js/main.js?v=20261204-2"></script>
 </body>
 </html>

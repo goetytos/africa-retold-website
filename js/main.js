@@ -188,7 +188,7 @@ const navbar = document.querySelector('.navbar');
 if (navbar) {
   let navbarFramePending = false;
   function updateNavbar() {
-    navbar.classList.toggle('scrolled', window.scrollY > 80);
+    navbar.classList.toggle('scrolled', window.scrollY > 80 || document.body.classList.contains('has-featured-event'));
     navbarFramePending = false;
   }
   // On subpages (no hero), always show solid navbar
@@ -203,6 +203,43 @@ if (navbar) {
     }, { passive: true });
   }
 }
+
+/* ===== Featured Event: expires at the end of the event day in Nairobi ===== */
+(function initFeaturedEvent() {
+  const feature = document.getElementById('featuredEvent');
+  if (!feature) return;
+
+  const expiresAt = Date.parse(feature.dataset.visibleUntil);
+  if (!Number.isFinite(expiresAt)) return;
+  let expiryTimer = null;
+
+  function syncFeaturedEvent() {
+    const remaining = expiresAt - Date.now();
+    const active = remaining > 0;
+
+    if (active) {
+      const image = feature.querySelector('img[data-src]');
+      if (image && !image.getAttribute('src')) {
+        feature.querySelectorAll('source[data-srcset]').forEach(source => {
+          source.srcset = source.dataset.srcset;
+        });
+        image.src = image.dataset.src;
+      }
+    }
+
+    feature.hidden = !active;
+    document.body.classList.toggle('has-featured-event', active);
+    if (navbar) navbar.classList.toggle('scrolled', active || window.scrollY > 80);
+
+    if (expiryTimer !== null) window.clearTimeout(expiryTimer);
+    if (active) expiryTimer = window.setTimeout(syncFeaturedEvent, Math.min(remaining, 2147483647));
+  }
+
+  syncFeaturedEvent();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncFeaturedEvent();
+  });
+})();
 
 /* ===== Scroll Reveal Animation (with auto-stagger for grid siblings) ===== */
 function initScrollReveal() {
