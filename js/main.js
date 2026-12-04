@@ -90,7 +90,8 @@
   today.setHours(0, 0, 0, 0);
 
   const upcoming = events
-    .map(e => ({ ...e, dateObj: new Date(e.date) }))
+    // Date-only event values represent a calendar day, not UTC midnight.
+    .map(e => ({ ...e, dateObj: new Date(/^\d{4}-\d{2}-\d{2}$/.test(e.date) ? e.date + 'T00:00:00' : e.date) }))
     .filter(e => !isNaN(e.dateObj) && e.dateObj >= today)
     .sort((a, b) => a.dateObj - b.dateObj)[0];
   if (!upcoming) return;

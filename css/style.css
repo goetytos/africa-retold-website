@@ -1457,3 +1457,28 @@ a.liquid-glass-inline:active{
   .reveal{opacity:1!important;transform:none!important}
   .scroll-cue span{animation:none!important}
 }
+
+/* ===== UPCOMING COMMUNITY EVENT ===== */
+.event-card-upcoming{display:grid;grid-template-columns:84px minmax(0,1fr) 220px;align-items:start;border:2px solid var(--primary);background:linear-gradient(135deg,#f2f8f2,var(--white))}
+.event-status{display:inline-block;margin-bottom:12px;padding:4px 10px;background:var(--primary);color:var(--white);font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.event-card-upcoming .event-meta,.event-feature .event-meta{margin:12px 0;color:var(--primary-dark);font-size:.88rem;line-height:1.7}
+.event-poster-link{display:block;min-width:0}
+.event-poster-link img{display:block;width:100%;height:auto}
+.event-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column:1/-1;border:2px solid var(--primary);scroll-margin-top:180px}
+.event-feature .card-body{align-self:center;padding:32px}
+.event-feature .card-body>p a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.event-contribution{margin:24px 0;padding:20px;background:var(--cream-dark);border-left:3px solid var(--accent)}
+.event-contribution-number{display:block;margin-top:8px;color:var(--primary-dark);font-size:clamp(1.5rem,4vw,2rem);letter-spacing:2px;line-height:1.4}
+.event-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+@media(max-width:992px){
+  .event-card-upcoming{grid-template-columns:76px minmax(0,1fr)}
+  .event-card-upcoming .event-poster-link{grid-column:2;max-width:340px}
+}
+@media(max-width:768px){
+  .event-feature{grid-template-columns:minmax(0,1fr)}
+  .event-feature .card-body{padding:24px}
+}
+@media(max-width:600px){
+  .event-card-upcoming{grid-template-columns:minmax(0,1fr)}
+  .event-card-upcoming .event-poster-link{grid-column:1;max-width:none}
+}
