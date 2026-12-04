@@ -16,7 +16,7 @@
   <meta name="theme-color" content="#0d3b13">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=20261204-3">
+  <link rel="stylesheet" href="css/style.css?v=20261204-4">
   <link rel="preload" as="image" href="assets/images/hero.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin.woff2" crossorigin media="(min-width: 769px)">
@@ -62,17 +62,19 @@
 
   <!-- Featured event stays visible through 12 December, Nairobi time. -->
   <section class="featured-event" id="featuredEvent" aria-label="Upcoming event: Tudishi na Streetkids" data-visible-until="2026-12-13T00:00:00+03:00" hidden>
-    <div class="container">
+    <div class="container featured-event-layout">
+      <div class="featured-event-copy">
+        <p class="featured-event-date"><span>Jamhuri Day</span><time datetime="2026-12-12">12 December 2026</time></p>
+        <h2>Tudishi na Streetkids</h2>
+        <p class="featured-event-invitation">Let&rsquo;s share a meal and spread hope.</p>
+        <a href="pages/news.html#jamhuri-day-2026" class="btn btn-accent btn-sm">View event details <span aria-hidden="true">&rarr;</span></a>
+        <p class="featured-event-support">To support: M-PESA 0797733722</p>
+      </div>
       <a class="featured-event-art" href="pages/news.html#jamhuri-day-2026" aria-label="Join us for Tudishi na Streetkids this Jamhuri Day — view event details">
         <picture>
-          <source media="(max-width:600px)" data-srcset="assets/images/jamhuri-day-2026-invitation.webp" width="1254" height="1254">
-          <img data-src="assets/images/jamhuri-day-2026-banner.webp" width="1983" height="793" alt="Tudishi na Streetkids, Jamhuri Day, 12 December 2026. Join us to share a meal and spread hope." loading="eager" decoding="async" fetchpriority="high">
+          <img data-src="assets/images/jamhuri-day-2026-banner.webp" width="1983" height="793" alt="A steaming cooking pot and a shared meal for Jamhuri Day" loading="eager" decoding="async" fetchpriority="high">
         </picture>
       </a>
-      <div class="featured-event-details">
-        <p><strong>Join us this Jamhuri Day</strong><time datetime="2026-12-12">12 December 2026</time></p>
-        <a href="pages/news.html#jamhuri-day-2026" class="btn btn-accent btn-sm">View event details <span aria-hidden="true">&rarr;</span></a>
-      </div>
     </div>
   </section>
 
