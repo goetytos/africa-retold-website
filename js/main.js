@@ -480,12 +480,15 @@ document.querySelectorAll('.gallery-filter').forEach(btn => {
 });
 
 /* ===== Active Nav Link ===== */
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+const currentPage = window.location.pathname.replace(/\/index\.html$/, '/');
 document.querySelectorAll('.nav-links a').forEach(link => {
-  const href = link.getAttribute('href').split('/').pop();
-  if (href === currentPage) {
-    link.classList.add('active');
+  const href = new URL(link.href).pathname.replace(/\/index\.html$/, '/');
+  const active = href === currentPage;
+  link.classList.toggle('active', active);
+  if (active) {
     link.setAttribute('aria-current', 'page');
+  } else {
+    link.removeAttribute('aria-current');
   }
 });
 

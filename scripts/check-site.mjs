@@ -8,6 +8,9 @@ const pages = [
   ...readdirSync(join(root, 'pages')).filter(name => name.endsWith('.html')).map(name => join(root, 'pages', name))
 ];
 const failures = [];
+const titles = new Map();
+const descriptions = new Map();
+const canonicalPages = new Map();
 
 function fail(file, message) {
   failures.push(`${file.replace(`${root}/`, '')}: ${message}`);
@@ -22,6 +25,36 @@ for (const file of pages) {
   if (!is404 && !/<link rel="canonical" href="https:\/\/africaretold\.co\.ke\/[^"]*">/.test(html)) fail(file, 'missing canonical URL');
   if (!is404 && (html.match(/<h1\b/g) || []).length !== 1) fail(file, 'must contain exactly one h1');
   if (/href="#"/.test(html)) fail(file, 'contains placeholder link');
+
+  if (!is404) {
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+    for (const [value, seen, label] of [[title, titles, 'title'], [description, descriptions, 'description'], [canonical, canonicalPages, 'canonical URL']]) {
+      if (!value) continue;
+      if (seen.has(value)) fail(file, `duplicate ${label} also used by ${seen.get(value).replace(`${root}/`, '')}`);
+      else seen.set(value, file);
+    }
+
+    const nodes = [];
+    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try {
+        const data = JSON.parse(match[1]);
+        nodes.push(...(Array.isArray(data['@graph']) ? data['@graph'] : [data]));
+      } catch (error) {
+        fail(file, `invalid structured data: ${error.message}`);
+      }
+    }
+    if (!nodes.some(node => node.url === canonical && ['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage'].includes(node['@type']))) {
+      fail(file, 'missing page structured data matching the canonical URL');
+    }
+    for (const breadcrumb of nodes.filter(node => node['@type'] === 'BreadcrumbList')) {
+      if (breadcrumb.itemListElement?.at(-1)?.item !== canonical) fail(file, 'breadcrumb does not end at the canonical page');
+    }
+    if (file === join(root, 'index.html') && !nodes.some(node => node['@type'] === 'WebSite' && node.url === canonical && node.name && node.alternateName?.length)) {
+      fail(file, 'missing website identity and alternate names');
+    }
+  }
 
   for (const match of html.matchAll(/<img\b[^>]*>/g)) {
     const tag = match[0];
@@ -51,6 +84,18 @@ for (const jsonFile of ['events.json', 'site.webmanifest', 'vercel.json']) {
     JSON.parse(readFileSync(join(root, jsonFile), 'utf8'));
   } catch (error) {
     failures.push(`${jsonFile}: invalid JSON (${error.message})`);
+  }
+}
+
+if (existsSync(join(root, 'sitemap.xml'))) {
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  if (new Set(urls).size !== urls.length) fail(join(root, 'sitemap.xml'), 'duplicate URL');
+  for (const [canonical, file] of canonicalPages) {
+    if (!urls.includes(canonical)) fail(file, 'canonical URL is missing from the sitemap');
+  }
+  for (const url of urls) {
+    if (!canonicalPages.has(url)) fail(join(root, 'sitemap.xml'), `URL has no matching canonical page: ${url}`);
   }
 }
 

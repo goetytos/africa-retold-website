@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    {"source": "/index.html", "destination": "/", "permanent": true}
+  ],
   "headers": [
     {"source": "/(.*)", "headers": [
       {"key": "X-Content-Type-Options", "value": "nosniff"},
